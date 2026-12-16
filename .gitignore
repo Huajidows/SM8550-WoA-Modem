@@ -1,0 +1,43 @@
+# Build & test outputs
+out/
+dist/
+build/
+__pycache__/
+*.pyc
+*.pyo
+*.obj
+*.o
+*.pdb
+*.log
+*.dmp
+*.tmp
+
+# NEVER commit private keys, personal backups, or proprietary firmware
+*.key
+*.pfx
+*.p12
+*.pem
+*.sys
+*.dll
+*.exe
+*.cat
+*.img
+*.fd
+*.bin
+*.mbn
+*.mdt
+*.b[0-9][0-9]
+*.elf
+*.ko
+*.zip
+*.tar.gz
+backup/
+socrates_modem/
+modem_fw_extracted/
+
+# Editor / OS
+.vscode/
+.idea/
+.omx/
+Thumbs.db
+.DS_Store
