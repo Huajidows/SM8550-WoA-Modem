@@ -2,9 +2,9 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> **100% original, open-source** Qualcomm Snapdragon 8 Gen 2 (**SM8550 / Snapdragon X70 5G + IPA v5.5**) cellular baseband kernel driver and firmware extraction toolkit for **Windows 11 ARM64**.
+> **Open-source** Qualcomm Snapdragon 8 Gen 2 (**SM8550 / Snapdragon X70 5G + IPA v5.5**) cellular baseband kernel driver and firmware extraction toolkit for **Windows 11 ARM64**.
 >
-> End-to-end pure-C implementation on Windows on ARM: **PIL/SCM/PAS → GLINK/QRTR → 100% RAM-backed RMTFS/TFTP (Zero UFS NV Writes) → IPA v5.5 GSI Zero-Copy Data Path → Native Windows 11 MBBCx 1.0 / NetAdapterCx 2.4 / MBIMEx 2.0 (Native `5G` Icon + Dual-SIM Switching + Hot-Swap)**.
+> Pure-C implementation on Windows on ARM: **PIL/SCM/PAS → GLINK/QRTR → RAM-backed RMTFS/TFTP (Zero UFS NV Writes) → IPA v5.5 GSI Zero-Copy Data Path → Native Windows 11 MBBCx 1.0 / NetAdapterCx 2.4 / MBIMEx 2.0 (Native `5G` Icon + Dual-SIM Switching + Hot-Swap)**.
 
 [![SoC](https://img.shields.io/badge/SoC-SM8550%20%2F%20Snapdragon%20X70%205G-red)]()
 [![Framework](https://img.shields.io/badge/Windows-MBBCx%201.0%20%2B%20NetAdapterCx%202.4%20%2B%20MBIMEx%202.0-blue)]()
@@ -73,7 +73,7 @@ SM8550-WoA-Modem/
 
 ## Quick Installation
 
-> ⚠️ **Notice**: This repository contains 100% original open-source code and does **NOT** redistribute proprietary Qualcomm firmware blobs (`modem.mdt`, `ipa_fws.mdt`, etc.) or personal NV/SIM data. Extract firmware directly from your own phone using `tools/Extract-ModemFirmware.py`.
+> ⚠️ **Notice**: This repository contains open-source driver code only and does **NOT** redistribute proprietary Qualcomm firmware blobs (`modem.mdt`, `ipa_fws.mdt`, etc.) or personal NV/SIM data. Extract firmware directly from your own phone using `tools/Extract-ModemFirmware.py`.
 
 ### 1. Extract Firmware from Your Own Android Device (on PC)
 Connect your rooted SM8550 phone in Android with USB debugging enabled:

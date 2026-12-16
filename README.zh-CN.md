@@ -2,9 +2,9 @@
 
 [English](README.md) | **简体中文**
 
-> **100% 独立原创开源**的高通骁龙 8 Gen 2（**SM8550 / Snapdragon X70 5G + IPA v5.5**）Windows 11 ARM64 蜂窝基带内核驱动与固件提取套件。
+> **开源**高通骁龙 8 Gen 2（**SM8550 / Snapdragon X70 5G + IPA v5.5**）Windows 11 ARM64 蜂窝基带内核驱动与固件提取套件。
 >
-> 首个在 Windows on ARM 手机上从零用纯 C 跑通 **PIL/SCM/PAS → GLINK/QRTR → 内存 RMTFS/TFTP（零 UFS NV 写入）→ IPA v5.5 GSI 零拷贝 → Windows 11 原生 MBBCx 1.0 / NetAdapterCx 2.4 / MBIMEx 2.0（原生 5G 图标 + 双卡切换 + 热插拔）** 的开源实现。
+> 纯 C 实现的 Windows on ARM 基带协议栈：**PIL/SCM/PAS → GLINK/QRTR → 内存 RMTFS/TFTP（零 UFS NV 写入）→ IPA v5.5 GSI 零拷贝 → Windows 11 原生 MBBCx 1.0 / NetAdapterCx 2.4 / MBIMEx 2.0（原生 5G 图标 + 双卡切换 + 热插拔）**。
 
 [![SoC](https://img.shields.io/badge/SoC-SM8550%20%2F%20Snapdragon%20X70%205G-red)]()
 [![Framework](https://img.shields.io/badge/Windows-MBBCx%201.0%20%2B%20NetAdapterCx%202.4%20%2B%20MBIMEx%202.0-blue)]()
@@ -73,7 +73,7 @@ SM8550-WoA-Modem/
 
 ## 快速安装指南
 
-> ⚠️ **声明**：本仓库为 100% 独立开源代码，**不包含**任何高通专有固件（`modem.mdt`、`ipa_fws.mdt` 等）或个人 NV/SIM 数据。请使用 `tools/Extract-ModemFirmware.py` 从你自己的手机安卓系统中提取固件。
+> ⚠️ **声明**：本仓库仅包含开源驱动代码，**不包含**任何高通专有固件（`modem.mdt`、`ipa_fws.mdt` 等）或个人 NV/SIM 数据。请使用 `tools/Extract-ModemFirmware.py` 从你自己的手机安卓系统中提取固件。
 
 ### 1. 从本机安卓提取基带与 IPA 固件（电脑端执行）
 手机在 Android 下开启 USB 调试与 Root，运行：
