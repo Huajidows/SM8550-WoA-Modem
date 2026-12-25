@@ -18,9 +18,10 @@
 - **Native Windows 11 5G Experience (`MBBCx 1.0 + MBIMEx 2.0`)**:
   - Dynamically reports **`5G`** (on 5G NR SA) and **`LTE`** (on LTE handover) natively in the Windows 11 taskbar, Quick Settings, and `netsh mbn`;
   - Native IPv4 / Gateway / DNS / MTU provisioning via `MBIM_CID_IP_CONFIGURATION` handled directly by `MbbCx.sys` (no `netio.sys` hacks or registry overrides).
-- **Dual-SIM Slot Switching & Hot-Swap**:
+- **Dual-SIM Slot Switching, Persistence & Zero-PII Dual-Slot Carrier Detection**:
   - Implements `MBIM_CID_MS_SYS_CAPS`, `MBIM_CID_MS_DEVICE_CAPS_V2`, `MBIM_CID_MS_DEVICE_SLOT_MAPPINGS`, and `MBIM_CID_MS_SLOT_INFO_STATUS`;
-  - Online **SIM 1 ↔ SIM 2** switching from Windows 11 Settings or CLI (`Switch-CellularSim.ps1`) using race-free two-step `DEPROVISION_GW` → `PROVISION_GW`, plus 3-second UIM hot-swap detection.
+  - Online **SIM 1 ↔ SIM 2** switching from Windows 11 Settings or CLI (`Switch-CellularSim.ps1`) using race-free two-step `DEPROVISION_GW` → `PROVISION_GW`, dynamic 3GPP profile matching (`CMNET` / `3GNET`) with `WDS_PRIMARY_SUBS` binding, `ActiveSlot` registry persistence across reboots, accurate per-slot PLMN / provider name synchronization (`SocratesNet v3.0.2.0`), and 3-second UIM hot-swap detection;
+  - Switch-free, zero-PII dual-slot carrier detection via `QMI_UIM_GET_SLOTS_STATUS (0x0047)` (inspecting only the 3-byte BCD IIN prefix inside the kernel — never logging or exposing real ICCID/IMSI/IMEI/MSISDN), displayed by `socrates_modem_ctl status` as `SLOTS : 1=CMCC 2=CUCC`.
 - **Hardware-Accelerated Qualcomm IPA v5.5 GSI Data Path**:
   - Early asynchronous IPA v5.5 + 4-channel GSI bring-up as soon as MPSS announces QMI service `0x31` (matching Android bring-up order to avoid 5G SA initial PDU timer timeouts);
   - 1:1 256-slot TX buffer pool with ring backpressure + busy-drain RX batching bridged zero-copy over `\Callback\SocratesModemNet` to NetAdapterCx `NET_RING`.

@@ -18,9 +18,10 @@
 - **原生 Windows 11 5G 蜂窝体验（MBBCx 1.0 + MBIMEx 2.0）**：
   - 任务栏、快速设置与 `netsh mbn` 原生识别并动态显示 **`5G`**（驻留 5G NR SA 时）与 **`LTE`**（室内切回 LTE 时无缝切换）；
   - 通过标准 `MBIM_CID_IP_CONFIGURATION` 由系统 `MbbCx.sys` 原生下发 IPv4 / 网关 / DNS / MTU，无需手写路由或注册表黑魔法。
-- **双卡槽切换与热插拔（Dual-SIM + Hot-Swap）**：
+- **双卡槽切换、持久化与免切卡零 PII 运营商识别（Dual-SIM + Hot-Swap）**：
   - 实现 `MBIM_CID_MS_SYS_CAPS`、`MBIM_CID_MS_DEVICE_CAPS_V2`、`MBIM_CID_MS_DEVICE_SLOT_MAPPINGS`、`MBIM_CID_MS_SLOT_INFO_STATUS`；
-  - 支持在 Windows 11「设置 → 蜂窝网络」或命令行即时切换 **SIM 1 ↔ SIM 2**（无竞态两步 `DEPROVISION_GW` → `PROVISION_GW`），并每 3 秒感知插拔卡事件。
+  - 支持在 Windows 11「设置 → 蜂窝网络」或命令行即时切换 **SIM 1 ↔ SIM 2**（无竞态两步 `DEPROVISION_GW` → `PROVISION_GW`）、动态 3GPP Profile 匹配（`CMNET` / `3GNET`）与 `WDS_PRIMARY_SUBS` 订阅绑定、重启持久化 `ActiveSlot`、按当前卡槽精确同步系统运营商名称（`SocratesNet v3.0.2.0`），并每 3 秒感知插拔卡事件；
+  - 内核态通过 `QMI_UIM_GET_SLOTS_STATUS (0x0047)` 免切卡不断网识别双槽运营商代码（仅解析前 3 字节 BCD IIN 前缀，**严禁**向用户态或日志暴露真实 ICCID / IMSI / IMEI / 手机号），`socrates_modem_ctl status` 输出 `SLOTS : 1=CMCC 2=CUCC`。
 - **高通 IPA v5.5 GSI 硬件加速数据面**：
   - MPSS 启动发现 IPA 服务后**立即异步初始化 IPA v5.5 + 4 条 GSI 通道**（与安卓原生时序一致，避免 5G SA 初始 PDU 会话超时）；
   - 1:1 256 槽 TX 缓冲池 + 背压保护 + 忙轮询 RX 批处理，经 `\Callback\SocratesModemNet` 零拷贝桥接至 NetAdapterCx `NET_RING`。
